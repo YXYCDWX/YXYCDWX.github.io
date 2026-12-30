@@ -1,83 +1,63 @@
 /* ============================================================
-   密教模拟器 × 希腊神殿废墟 视觉层
-   材质分离：石膏石雕 = 背景层；拉丝铜金 = 卡片前景层
+   前景层：自然配色卡片（石色/羊皮暗调）
+   背景真 3D 神殿由 temple3d.js 渲染，这里只管 HTML 前景
    ============================================================ */
 
 :root {
-  --occ-bg: #0d0b08;
-  --occ-stone: #d8cdb4;
-  --occ-line: #c9b98c;
-  --occ-moss: #5e6f4e;
-  --occ-gold-hi: #e8c877;
-  --occ-gold: #d4a017;
-  --occ-gold-mid: #a8823c;
-  --occ-gold-dark: #4a3a18;
-  --occ-lantern: #d4a017;
-  --occ-forge: #c25b2e;
-  --occ-knock: #9db4c0;
+  --occ-bg: #171512;
+  --occ-line: #d8cdb4;
+  --occ-ink: #e8dcc0;
+  --occ-ink-dim: #a89f8c;
 }
 
-/* ---------- 底色：html 承载暗色基底，body 透明以露出神殿层 ---------- */
+/* ---------- 底色与 fallback（3D 加载前/失败/移动端可见） ---------- */
 html { background: var(--occ-bg) !important; }
 body {
   background: transparent !important;
   position: relative;
 }
-
-/* ---------- 石膏层：神殿废墟（3D 透视 + 滚动视差）+ 颗粒 ---------- */
 body::before {
   content: "";
   position: fixed;
-  inset: -6% -4%;
-  z-index: -1;
+  inset: 0;
+  z-index: -2;
   pointer-events: none;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.055'/%3E%3C/svg%3E"),
-    var(--occ-bg-image, url("/img/temple-main.svg"));
-  background-size: 180px 180px, cover;
-  background-position: 0 0, center bottom;
-  background-repeat: repeat, no-repeat;
-  transform: perspective(1100px) rotateX(3.2deg) scale(1.07) translateY(var(--occ-bg-y, 0px));
-  transform-origin: 50% 100%;
-  will-change: transform;
-  transition: transform 0.12s linear;
+  background: linear-gradient(180deg,
+    #2b3038 0%, #55584f 34%, #8a8270 62%, #b3a892 82%, #8f8571 100%);
+  transform: scale(1.05);
 }
-/* 页面种类 → 场景变体 */
-body[data-pagekind$="-projects"] { --occ-bg-image: url("/img/temple-projects.svg"); }
-body[data-pagekind$="-docs"] { --occ-bg-image: url("/img/temple-docs.svg"); }
-body[data-pagekind$="-videos"] { --occ-bg-image: url("/img/temple-docs.svg"); }
+/* 3D 成功加载后撤掉 fallback 渐变 */
+body.occ-3d-on::before { background: none; }
 
-/* 主题自带背景层停用，避免双重背景 */
-#background-canvas { display: none !important; }
-
-/* 顶部暗角，保证导航可读 */
+/* 胶片颗粒（极轻，叠加氛围） */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 40;
   pointer-events: none;
-  background:
-    radial-gradient(120% 90% at 50% 108%, rgba(13,11,8,0) 55%, rgba(13,11,8,.55) 100%),
-    linear-gradient(180deg, rgba(13,11,8,.6) 0%, rgba(13,11,8,0) 22%);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.045'/%3E%3C/svg%3E");
 }
 
-/* ---------- 页面进入：轻微扭转转换 ---------- */
+/* 主题自带背景层停用 */
+#background-canvas { display: none !important; }
+
+/* ---------- 页面进入转换 ---------- */
 @media (prefers-reduced-motion: no-preference) {
   body {
     animation: occ-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   @keyframes occ-enter {
-    from { opacity: 0; transform: perspective(1400px) rotateY(1.4deg) translateX(14px); }
+    from { opacity: 0; transform: perspective(1400px) rotateY(1.2deg) translateX(12px); }
     to   { opacity: 1; transform: none; }
   }
 }
 
-/* ---------- 滚动显现（JS 加 .occult-in） ---------- */
+/* ---------- 滚动显现 ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .occult {
     opacity: 0;
-    transform: perspective(900px) rotateY(5deg) translateY(26px);
+    transform: perspective(900px) rotateY(4deg) translateY(24px);
   }
   .occult-in {
     opacity: 1;
@@ -87,21 +67,19 @@ body::after {
 }
 
 /* ============================================================
-   金属层：拉丝铜金卡片（前景）
+   卡片：石色羊皮暗调 + 细石纹边框（自然配色）
    ============================================================ */
 
 .article-link--card {
   background:
-    linear-gradient(150deg, rgba(232,200,119,.09) 0%, rgba(232,200,119,0) 32%),
-    repeating-linear-gradient(104deg, rgba(255,255,255,.022) 0 2px, rgba(0,0,0,0) 2px 5px),
-    linear-gradient(163deg, #2b2314 0%, #191410 46%, #221b12 78%, #171208 100%) !important;
-  border: 1px solid rgba(212,160,23,.32) !important;
+    linear-gradient(155deg, rgba(232,220,192,.055) 0%, rgba(232,220,192,0) 34%),
+    linear-gradient(165deg, #262119 0%, #1b1712 52%, #211c15 100%) !important;
+  border: 1px solid rgba(216,205,180,.20) !important;
   border-radius: 6px !important;
   box-shadow:
-    inset 0 1px 0 rgba(232,200,119,.22),
-    inset 0 -1px 0 rgba(0,0,0,.55),
-    inset 1px 0 0 rgba(0,0,0,.3),
-    0 12px 34px rgba(0,0,0,.55);
+    inset 0 1px 0 rgba(232,220,192,.10),
+    inset 0 -1px 0 rgba(0,0,0,.45),
+    0 14px 40px rgba(10,8,5,.5);
   position: relative;
   overflow: hidden;
   transform-style: preserve-3d;
@@ -111,108 +89,65 @@ body::after {
   .article-link--card { transition: transform .16s ease-out, box-shadow .25s ease, border-color .3s ease; }
 }
 
-/* 鼠标高光：光斑随光标扫过铜面 */
+/* 鼠标自然光高光 */
 .article-link--card::before {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
   background: radial-gradient(520px circle at var(--occ-mx,50%) var(--occ-my,50%),
-              rgba(232,200,119,.13), rgba(212,160,23,.05) 42%, transparent 66%);
+              rgba(240,230,205,.10), rgba(240,230,205,.04) 42%, transparent 66%);
   z-index: 2;
 }
 
-/* 顶部金棱线 */
-.article-link--card::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent 4%, rgba(232,200,119,.5) 30%, rgba(255,244,214,.75) 50%, rgba(232,200,119,.5) 70%, transparent 96%);
-  z-index: 3;
-}
-
-/* 卡片标题：铜金渐变衬线 */
+/* 卡片标题：米白衬线 */
 .article-link--card h2 {
   font-family: Georgia, "Times New Roman", "Songti SC", "STZhongsong", serif;
   letter-spacing: 0.02em;
-  background: linear-gradient(100deg, #cdb98a 0%, #f0dfae 45%, #d4a017 80%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent !important;
+  color: #e8dcc0 !important;
+  transition: color .25s ease;
 }
+.article-link--card:hover h2 { color: #f4ecd8 !important; }
 
-/* 缩略图：做旧描金 */
+/* 缩略图：轻微胶片调 */
 .article-link--card .thumbnail_card {
-  border-bottom: 1px solid rgba(212,160,23,.3);
+  border-bottom: 1px solid rgba(216,205,180,.18);
 }
 .article-link--card .thumbnail_card img {
-  filter: sepia(.22) brightness(.92) contrast(1.04);
+  filter: sepia(.08) brightness(.94) contrast(1.03);
 }
 
-/* 卡片正文文字色微调为石色 */
+/* 正文文字 */
 .article-link--card p,
 .article-link--card .text-sm,
 .article-link--card .text-neutral-500 {
-  color: #a99f88 !important;
+  color: #a89f8c !important;
 }
-.article-link--card .text-neutral-400 { color: #8a8270 !important; }
+.article-link--card .text-neutral-400 { color: #847d6c !important; }
 
-/* ---------- 衬线标题（文章页 / 列表头） ---------- */
+/* ---------- 衬线标题 ---------- */
 main h1, main .prose h1, main .prose h2 {
   font-family: Georgia, "Times New Roman", "Songti SC", "STZhongsong", serif;
 }
+main article h1 { color: #e8dcc0; }
 
-/* 文章单页大标题：鎏金 */
-main article h1 {
-  background: linear-gradient(100deg, #d8cdb4 0%, #f0dfae 40%, #d4a017 85%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* ---------- 顶栏：羊皮+铜金 ---------- */
-#site-header, header {
-  background: rgba(13,11,8,0) !important;
-}
-#menu a, header nav a {
-  font-family: Georgia, "Songti SC", serif;
-}
+/* ---------- 顶栏 ---------- */
+#site-header, header { background: rgba(23,21,18,0) !important; }
+#menu a, header nav a { font-family: Georgia, "Songti SC", serif; }
 header nav .text-base.font-medium, header nav a {
-  color: #b3a88f !important;
+  color: #b5ab97 !important;
   transition: color .2s ease;
 }
-header nav a:hover, header nav .active {
-  color: var(--occ-gold-hi) !important;
-}
+header nav a:hover, header nav .active { color: #e8dcc0 !important; }
 
-/* ---------- 链接与强调 ---------- */
-main a { text-decoration-color: rgba(212,160,23,.5); }
-main .prose a { color: #d9c98f; }
+/* ---------- 链接 ---------- */
+main a { text-decoration-color: rgba(216,205,180,.4); }
+main .prose a { color: #d8cdb4; }
 
-/* ---------- 光斑跟随层（JS 创建） ---------- */
-#occ-glow {
-  position: fixed;
-  width: 640px;
-  height: 640px;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 1;
-  background: radial-gradient(circle, rgba(212,160,23,.07) 0%, rgba(212,160,23,.03) 45%, transparent 70%);
-  transform: translate(-50%, -50%);
-  left: -999px;
-  top: -999px;
-}
+/* ---------- 选区 ---------- */
+::selection { background: rgba(168,159,140,.35); color: #f4ecd8; }
 
-/* ---------- 滚动条与选区 ---------- */
-::selection { background: rgba(212,160,23,.35); color: #f4ecd8; }
-
-/* ---------- 移动端降级：无鼠标则去掉透视倾斜 ---------- */
-@media (hover: none) {
-  body::before { transform: none; }
-}
 @media (prefers-reduced-motion: reduce) {
-  body::before { transform: none; transition: none; }
   body { animation: none; }
   .article-link--card { transition: none; }
 }

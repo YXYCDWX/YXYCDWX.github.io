@@ -61,6 +61,13 @@
       {{ $occultJS := . | js.Build | resources.Minify | resources.Fingerprint (site.Params.fingerprintAlgorithm | default "sha512") }}
       <script src="{{ $occultJS.RelPermalink }}" integrity="{{ $occultJS.Data.Integrity }}" defer></script>
     {{ end }}
+    <script type="importmap">
+      { "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      } }
+    </script>
+    <script type="module" src="/js/temple3d.js"></script>
   </body>
   {{ if site.Params.buymeacoffee.globalWidget | default false }}
     <script
