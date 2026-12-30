@@ -1,6 +1,6 @@
 ---
-title: "关于我"
-description: "深度学习与具身智能方向工程师 研习异"
+title: 关于我
+description: 深度学习工程师 研习异
 showDate: false
 showAuthor: false
 showWordCount: false
