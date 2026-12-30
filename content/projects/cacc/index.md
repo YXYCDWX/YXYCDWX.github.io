@@ -1,4 +1,5 @@
 ---
+date: 2026-12-24
 title: "CCF 算法能力大赛（CACC）区域赛"
 description: "CCF 主办的算法能力大赛区域赛参赛证明"
 tags: ["竞赛"]
