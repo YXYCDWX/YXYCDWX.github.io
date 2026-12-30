@@ -2,7 +2,7 @@
 title: "LaTeX 基础语法教学（视频）"
 date: 2026-12-31T00:30:00+08:00
 description: "对照《LaTeX 核心指南》的视频课：文档骨架、中文支持、数学公式、图表与排版"
-tags: ["LaTeX", "教学视频"]
+tags: ["LaTeX"]
 categories: ["教学视频"]
 ---
 

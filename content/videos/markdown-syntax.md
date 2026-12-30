@@ -2,7 +2,7 @@
 title: "Markdown 语法教学（视频）"
 date: 2026-12-31T00:30:00+08:00
 description: "对照《Markdown 核心指南》的视频课：CommonMark 基础语法、GFM 扩展与 Obsidian 方言"
-tags: ["Markdown", "教学视频"]
+tags: ["Markdown"]
 categories: ["教学视频"]
 ---
 
