@@ -1,3 +1,9 @@
+﻿---
+title: "Markdown 核心指南"
+date: 2026-12-28
+description: "CommonMark 基础语法 + GFM 扩展 + Obsidian 方言：从零写出结构清晰、可跨平台渲染的技术文档"
+---
+
 # Markdown 核心指南
 
 > 关联：[[Obsidian]] · [[LaTeX核心指南]] · [[01-Python3核心指南]] · [[C语言核心指南]]
@@ -412,3 +418,4 @@ graph TD
 
 > 📎 相关笔记：[[Obsidian]] · [[LaTeX核心指南]] · [[01-Python3核心指南]] · [[C语言核心指南]]
 > 官方文档：https://www.markdownguide.org/ · https://spec.commonmark.org/ · https://github.github.com/gfm/
+

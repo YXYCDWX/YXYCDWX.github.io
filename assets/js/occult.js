@@ -47,6 +47,12 @@
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
     revealables.forEach(function (el) { io.observe(el); });
+    // 兜底：动画未触发时强制显示，保证内容永远可见
+    setTimeout(function () {
+      document.querySelectorAll('.occult:not(.occult-in)').forEach(function (el) {
+        el.classList.add('occult-in');
+      });
+    }, 800);
   } else {
     revealables.forEach(function (el) { el.classList.add('occult-in'); });
   }

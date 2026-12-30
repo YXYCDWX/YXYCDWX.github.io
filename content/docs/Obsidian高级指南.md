@@ -1,3 +1,9 @@
+﻿---
+title: "Obsidian 高级指南"
+date: 2026-12-28
+description: "双链、Properties、Canvas、Dataview 查询与自动化：把文件夹+Markdown 升级为第二大脑"
+---
+
 > 关联：[[Markdown核心指南]] · [[LaTeX核心指南]] · [[Python核心指南]]
 > 目标读者：已会用 Obsidian 记笔记，想掌握双链、Properties、Canvas、Dataview 等高级玩法的重度用户。
 > 学习目标：把"文件夹 + Markdown"升级为可查询、可自动化、可可视化的第二大脑。
@@ -206,3 +212,5 @@ SORT file.mtime DESC
 **最后更新时间**：2026-09-15
 **参考**：Obsidian Help（help.obsidian.md）· Obsidian Changelog · Dataview 文档 · Templater 文档
 **Markdown 语法基础见** → [[Markdown核心指南]]
+
+

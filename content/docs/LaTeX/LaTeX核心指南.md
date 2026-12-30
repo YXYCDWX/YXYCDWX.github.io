@@ -1,3 +1,9 @@
+﻿---
+title: "LaTeX 核心指南"
+date: 2026-12-28
+description: "文档骨架、中文支持、数学公式与图表排版，按现代引擎 XeLaTeX/LuaLaTeX 组织"
+---
+
 > 关联：[[Obsidian高级指南]] · [[Markdown核心指南]] · [[论文写作]]
 > 目标读者：需要写论文/报告/公式文档，想从 Word 升级到 LaTeX 的学生与研究者。
 > 学习目标：掌握文档骨架、中文支持、数学公式、图表与排版，并按现代引擎（XeLaTeX/LuaLaTeX）修正。
