@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0b0c"/>
+      <stop offset="0.55" stop-color="#11151a"/>
+      <stop offset="1" stop-color="#080a0d"/>
+    </linearGradient>
+    <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9db4c0" stop-opacity="0"/>
+      <stop offset="1" stop-color="#9db4c0" stop-opacity="0.12"/>
+    </linearGradient>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#c9b98c" stroke-width="0.6" opacity="0.16"/>
+    </pattern>
+    <pattern id="hatch2" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <line x1="0" y1="0" x2="0" y2="9" stroke="#c9b98c" stroke-width="0.5" opacity="0.12"/>
+    </pattern>
+    <radialGradient id="knock" cx="0.5" cy="0.4" r="0.5">
+      <stop offset="0" stop-color="#9db4c0" stop-opacity="0.20"/>
+      <stop offset="0.55" stop-color="#9db4c0" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="#9db4c0" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="mottle"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="3" seed="23"/><feColorMatrix type="matrix" values="0 0 0 0 0.84  0 0 0 0 0.79  0 0 0 0 0.68  0 0 0 0.5 0"/><feComposite operator="in" in2="SourceGraphic"/></filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect width="1600" height="900" fill="url(#knock)"/>
+
+  <!-- 中央门拱（启之门）：石门半开，门缝透光 -->
+  <g stroke="#c9b98c" stroke-width="1.8">
+    <path d="M620 830 L620 470 Q620 250 800 250 Q980 250 980 470 L980 830"
+          fill="#171208" fill-opacity="0.55" stroke-width="2"/>
+    <path d="M660 830 L660 480 Q660 292 800 292 Q940 292 940 480 L940 830"
+          fill="none" stroke-width="1.2" opacity="0.7"/>
+    <!-- 门缝光 -->
+    <line x1="800" y1="300" x2="800" y2="830" stroke="#d8e4ea" stroke-width="3" opacity="0.5"/>
+    <line x1="800" y1="300" x2="800" y2="830" stroke="#d8e4ea" stroke-width="9" opacity="0.12"/>
+    <!-- 半开的门扉 -->
+    <path d="M800 300 Q730 306 724 480 L724 830 L800 830 Z" fill="#1d1710" fill-opacity="0.85" stroke-width="1.4"/>
+    <g stroke-width="0.6" opacity="0.5">
+      <line x1="736" y1="330" x2="736" y2="826"/><line x1="760" y1="316" x2="760" y2="826"/><line x1="784" y1="304" x2="784" y2="826"/>
+    </g>
+    <!-- 门环符号 -->
+    <circle cx="800" cy="520" r="34" fill="none" stroke-width="1.4"/>
+    <circle cx="800" cy="520" r="24" fill="none" stroke-width="0.8" opacity="0.7"/>
+    <path d="M800 486 L800 440 M776 500 L742 486 M824 500 L858 486 M776 542 L742 556 M824 542 L858 556" stroke-width="1" opacity="0.8"/>
+  </g>
+
+  <!-- 两侧残柱 -->
+  <g stroke="#c9b98c" stroke-width="1.6">
+    <g transform="translate(180,420)">
+      <rect x="0" y="0" width="86" height="410" fill="#1e180d"/>
+      <path d="M-8 0 L94 0 L84 -30 L44 -42 L-6 -26 Z" fill="#241c0f"/>
+      <g stroke-width="0.7" opacity="0.55"><line x1="17" y1="0" x2="17" y2="410"/><line x1="34" y1="0" x2="34" y2="410"/><line x1="51" y1="0" x2="51" y2="410"/><line x1="68" y1="0" x2="68" y2="410"/></g>
+      <rect x="0" y="0" width="86" height="410" fill="url(#hatch2)"/>
+    </g>
+    <g transform="translate(390,470)">
+      <rect x="0" y="0" width="70" height="300" fill="#1c160c"/>
+      <path d="M0 300 L70 286 L70 300 Z" fill="#100c07"/>
+      <path d="M-7 0 L77 0 L68 -26 L36 -36 L-5 -22 Z" fill="#221a0e"/>
+    </g>
+    <g transform="translate(1300,430)">
+      <rect x="0" y="0" width="80" height="380" fill="#1e180d"/>
+      <path d="M-8 0 L88 0 L78 -28 L40 -40 L-6 -25 Z" fill="#241c0f"/>
+      <g stroke-width="0.7" opacity="0.55"><line x1="16" y1="0" x2="16" y2="380"/><line x1="32" y1="0" x2="32" y2="380"/><line x1="48" y1="0" x2="48" y2="380"/><line x1="64" y1="0" x2="64" y2="380"/></g>
+      <rect x="0" y="0" width="80" height="380" fill="url(#hatch2)"/>
+    </g>
+    <g transform="translate(1150,480)">
+      <rect x="0" y="0" width="64" height="280" fill="#1c160c"/>
+      <path d="M0 280 L64 268 L64 280 Z" fill="#100c07"/>
+    </g>
+  </g>
+
+  <!-- 地平线石板 -->
+  <g stroke="#c9b98c" stroke-width="1" opacity="0.45">
+    <line x1="0" y1="726" x2="1600" y2="718"/>
+    <line x1="150" y1="800" x2="1450" y2="794" stroke-width="0.7"/>
+    <line x1="380" y1="856" x2="1220" y2="852" stroke-width="0.6"/>
+  </g>
+  <g stroke="#c9b98c" stroke-width="0.6" opacity="0.35">
+    <line x1="540" y1="730" x2="536" y2="796"/><line x1="1060" y1="728" x2="1062" y2="792"/>
+  </g>
+
+  <!-- 青苔 -->
+  <g fill="#5e6f4e" opacity="0.45">
+    <ellipse cx="42" cy="46" rx="30" ry="8" transform="translate(180,420)"/>
+    <ellipse cx="36" cy="240" rx="24" ry="6" transform="translate(180,420)"/>
+    <ellipse cx="40" cy="30" rx="28" ry="7" transform="translate(1300,430)"/>
+    <ellipse cx="600" cy="822" rx="60" ry="9"/>
+    <ellipse cx="960" cy="816" rx="48" ry="8"/>
+  </g>
+  <g stroke="#5e6f4e" stroke-width="0.8" fill="none" opacity="0.5">
+    <path d="M660 838 q14 -9 30 -3 q14 5 26 -2"/>
+    <path d="M930 826 q12 -8 26 -2"/>
+    <path d="M244 700 q10 -6 20 -2"/>
+  </g>
+
+  <!-- 石膏斑驳 -->
+  <g filter="url(#mottle)" opacity="0.45">
+    <ellipse cx="420" cy="380" rx="260" ry="180"/>
+    <ellipse cx="1180" cy="420" rx="260" ry="180"/>
+    <ellipse cx="800" cy="800" rx="480" ry="150"/>
+  </g>
+  <rect width="1600" height="900" fill="url(#haze)"/>
+</svg>

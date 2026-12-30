@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d0b08"/>
+      <stop offset="0.55" stop-color="#171208"/>
+      <stop offset="1" stop-color="#0a0805"/>
+    </linearGradient>
+    <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d4a017" stop-opacity="0"/>
+      <stop offset="1" stop-color="#d4a017" stop-opacity="0.13"/>
+    </linearGradient>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+      <rect width="7" height="7" fill="none"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#c9b98c" stroke-width="0.6" opacity="0.16"/>
+    </pattern>
+    <pattern id="hatch2" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <rect width="9" height="9" fill="none"/>
+      <line x1="0" y1="0" x2="0" y2="9" stroke="#c9b98c" stroke-width="0.5" opacity="0.12"/>
+    </pattern>
+    <radialGradient id="lantern" cx="0.62" cy="0.34" r="0.55">
+      <stop offset="0" stop-color="#d4a017" stop-opacity="0.20"/>
+      <stop offset="0.5" stop-color="#d4a017" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="#d4a017" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="mottle"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="3" seed="7"/><feColorMatrix type="matrix" values="0 0 0 0 0.84  0 0 0 0 0.79  0 0 0 0 0.68  0 0 0 0.5 0"/><feComposite operator="in" in2="SourceGraphic"/></filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect width="1600" height="900" fill="url(#lantern)"/>
+
+  <!-- 版画云：细排线弧 -->
+  <g stroke="#c9b98c" fill="none" opacity="0.14">
+    <path d="M180 120 q60 -26 130 -8 q40 10 60 -4" stroke-width="1"/>
+    <path d="M140 150 q80 -30 190 -12" stroke-width="0.6" opacity="0.7"/>
+    <path d="M1180 90 q70 -22 150 -6" stroke-width="1"/>
+    <path d="M1220 120 q60 -16 130 -4" stroke-width="0.6" opacity="0.7"/>
+  </g>
+
+  <!-- 远景：断裂山墙（帕特农式） -->
+  <g stroke="#c9b98c" stroke-width="1.4">
+    <path d="M760 420 L1010 240 L1330 300 L1330 318 L1014 258 L772 430 Z" fill="#1a150e"/>
+    <path d="M1330 300 L1420 340 L1420 356 L1330 318 Z" fill="#14100a"/>
+    <rect x="760" y="420" width="660" height="34" fill="#1c1710"/>
+    <line x1="760" y1="437" x2="1420" y2="437" stroke-width="0.7"/>
+    <!-- 山墙浮雕排线 -->
+    <path d="M830 402 L1010 282 L1250 308" fill="none" stroke-width="0.7" opacity="0.6"/>
+    <g stroke-width="0.5" opacity="0.5">
+      <line x1="900" y1="390" x2="920" y2="416"/><line x1="990" y1="330" x2="1010" y2="420"/>
+      <line x1="1090" y1="300" x2="1110" y2="420"/><line x1="1200" y1="304" x2="1220" y2="424"/>
+    </g>
+    <rect x="760" y="420" width="660" height="34" fill="url(#hatch)"/>
+  </g>
+  <!-- 断柱柱身（远景右） -->
+  <g stroke="#c9b98c" stroke-width="1.1">
+    <rect x="1395" y="454" width="52" height="210" fill="#18130c"/>
+    <g stroke-width="0.5" opacity="0.55"><line x1="1408" y1="454" x2="1408" y2="664"/><line x1="1421" y1="454" x2="1421" y2="664"/><line x1="1434" y1="454" x2="1434" y2="664"/></g>
+    <path d="M1395 664 l52 -14 l0 14 Z" fill="#100c07"/>
+  </g>
+
+  <!-- 中景：列柱（多立克式，柱身有凹槽，高低断裂） -->
+  <g stroke="#c9b98c" stroke-width="1.5">
+    <g transform="translate(120,430)">
+      <rect x="0" y="28" width="64" height="330" fill="#221b11"/>
+      <path d="M-6 28 L70 28 L64 6 L38 -2 L0 6 Z" fill="#261e12"/>
+      <rect x="-12" y="358" width="88" height="22" fill="#1c1710"/>
+      <g stroke-width="0.7" opacity="0.6"><line x1="13" y1="28" x2="13" y2="358"/><line x1="26" y1="28" x2="26" y2="358"/><line x1="39" y1="28" x2="39" y2="358"/><line x1="52" y1="28" x2="52" y2="358"/></g>
+      <rect x="0" y="28" width="64" height="352" fill="url(#hatch2)"/>
+    </g>
+    <g transform="translate(300,470)">
+      <rect x="0" y="20" width="56" height="220" fill="#201a10"/>
+      <path d="M-5 20 L61 20 L56 2 L28 -4 L0 2 Z" fill="#241c10"/>
+      <path d="M0 240 L56 228 L56 240 Z" fill="#120d08"/>
+      <g stroke-width="0.6" opacity="0.55"><line x1="11" y1="20" x2="11" y2="236"/><line x1="23" y1="20" x2="23" y2="233"/><line x1="35" y1="20" x2="35" y2="230"/><line x1="47" y1="20" x2="47" y2="227"/></g>
+    </g>
+    <g transform="translate(470,440)">
+      <rect x="0" y="24" width="60" height="300" fill="#221b11"/>
+      <path d="M-6 24 L66 24 L60 4 L30 -3 L0 4 Z" fill="#261e12"/>
+      <rect x="-11" y="324" width="82" height="20" fill="#1c1710"/>
+      <g stroke-width="0.7" opacity="0.6"><line x1="12" y1="24" x2="12" y2="324"/><line x1="24" y1="24" x2="24" y2="324"/><line x1="36" y1="24" x2="36" y2="324"/><line x1="48" y1="24" x2="48" y2="324"/></g>
+      <rect x="0" y="24" width="60" height="320" fill="url(#hatch2)"/>
+    </g>
+    <g transform="translate(640,480)">
+      <rect x="0" y="16" width="52" height="180" fill="#1e180e"/>
+      <path d="M0 196 L52 184 L52 196 Z" fill="#110d08"/>
+      <path d="M-5 16 L57 16 L52 0 L26 -5 L0 0 Z" fill="#221a10"/>
+    </g>
+  </g>
+
+  <!-- 地平线与石板 -->
+  <g stroke="#c9b98c" stroke-width="1" opacity="0.5">
+    <line x1="0" y1="672" x2="1600" y2="660"/>
+    <line x1="0" y1="672" x2="1600" y2="660" stroke-width="0.5" opacity="0.6"/>
+    <line x1="90" y1="724" x2="1520" y2="716" stroke-width="0.8"/>
+    <line x1="200" y1="790" x2="1440" y2="784" stroke-width="0.7"/>
+  </g>
+  <g stroke="#c9b98c" stroke-width="0.6" opacity="0.4">
+    <line x1="420" y1="676" x2="415" y2="720"/><line x1="820" y1="672" x2="818" y2="714"/><line x1="1180" y1="670" x2="1180" y2="712"/>
+    <line x1="300" y1="726" x2="296" y2="786"/><line x1="960" y1="722" x2="958" y2="780"/>
+  </g>
+
+  <!-- 近景：断裂石柱与基座 -->
+  <g stroke="#c9b98c" stroke-width="1.6">
+    <g transform="translate(1090,600)">
+      <rect x="0" y="0" width="110" height="180" fill="#261f12"/>
+      <g stroke-width="0.8" opacity="0.6"><line x1="22" y1="0" x2="22" y2="180"/><line x1="44" y1="0" x2="44" y2="180"/><line x1="66" y1="0" x2="66" y2="180"/><line x1="88" y1="0" x2="88" y2="180"/></g>
+      <path d="M0 0 L110 0 L98 -34 L44 -22 L0 -30 Z" fill="#2c2415"/>
+      <rect x="0" y="0" width="110" height="180" fill="url(#hatch)"/>
+      <rect x="-16" y="180" width="142" height="30" fill="#1c1710"/>
+    </g>
+    <g transform="translate(1380,640)">
+      <rect x="0" y="0" width="90" height="130" fill="#221b10"/>
+      <path d="M0 0 L90 0 L78 -26 L36 -16 L0 -22 Z" fill="#282012"/>
+      <g stroke-width="0.7" opacity="0.55"><line x1="18" y1="0" x2="18" y2="130"/><line x1="36" y1="0" x2="36" y2="130"/><line x1="54" y1="0" x2="54" y2="130"/><line x1="72" y1="0" x2="72" y2="130"/></g>
+    </g>
+    <g transform="translate(-40,700)">
+      <rect x="0" y="0" width="150" height="120" fill="#241d11"/>
+      <path d="M0 0 L150 0 L132 -30 L60 -20 L0 -26 Z" fill="#2a2213"/>
+    </g>
+  </g>
+
+  <!-- 青苔点染 -->
+  <g fill="#5e6f4e" opacity="0.5">
+    <ellipse cx="1130" cy="-32" rx="34" ry="8" transform="translate(1090,600)" opacity="0.75"/>
+    <ellipse cx="52" cy="-20" rx="26" ry="6" transform="translate(1380,640)"/>
+    <ellipse cx="120" cy="70" rx="30" ry="7" transform="translate(1090,600)"/>
+    <ellipse cx="40" cy="52" rx="24" ry="6" transform="translate(-40,700)"/>
+  </g>
+  <g stroke="#5e6f4e" stroke-width="0.7" fill="none" opacity="0.5">
+    <path d="M1102 656 q10 -8 24 -3 q12 4 22 -2" transform="translate(0,4)"/>
+    <path d="M1412 706 q12 -7 26 -2"/>
+    <path d="M330 448 q10 -6 20 -2 q10 3 18 -2"/>
+  </g>
+
+  <!-- 石膏斑驳光影 -->
+  <g filter="url(#mottle)" opacity="0.5">
+    <ellipse cx="380" cy="330" rx="240" ry="150"/>
+    <ellipse cx="1180" cy="560" rx="300" ry="190"/>
+    <ellipse cx="820" cy="760" rx="420" ry="160"/>
+  </g>
+  <rect width="1600" height="900" fill="url(#haze)"/>
+</svg>
