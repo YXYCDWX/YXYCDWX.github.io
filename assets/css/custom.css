@@ -10,7 +10,7 @@
   --occ-ink-dim: #a89f8c;
 }
 
-/* ---------- 底色与 fallback（3D 加载前/失败/移动端可见） ---------- */
+/* ---------- 底色与 fallback（静态照片 + 3D 加载前可见） ---------- */
 html { background: var(--occ-bg) !important; }
 body {
   background: transparent !important;
@@ -19,14 +19,17 @@ body {
 body::before {
   content: "";
   position: fixed;
-  inset: 0;
+  inset: -2%;
   z-index: -2;
   pointer-events: none;
-  background: linear-gradient(180deg,
-    #2b3038 0%, #55584f 34%, #8a8270 62%, #b3a892 82%, #8f8571 100%);
-  transform: scale(1.05);
+  background-image:
+    linear-gradient(180deg, rgba(23,21,18,.72) 0%, rgba(23,21,18,.12) 34%, rgba(23,21,18,.30) 100%),
+    url("/img/temple-hero.jpg");
+  background-size: cover, cover;
+  background-position: center, center 68%;
+  transform: scale(1.04);
 }
-/* 3D 成功加载后撤掉 fallback 渐变 */
+/* 3D 成功加载后撤掉 fallback */
 body.occ-3d-on::before { background: none; }
 
 /* 胶片颗粒（极轻，叠加氛围） */
@@ -72,14 +75,15 @@ body::after {
 
 .article-link--card {
   background:
-    linear-gradient(155deg, rgba(232,220,192,.055) 0%, rgba(232,220,192,0) 34%),
-    linear-gradient(165deg, #262119 0%, #1b1712 52%, #211c15 100%) !important;
-  border: 1px solid rgba(216,205,180,.20) !important;
-  border-radius: 6px !important;
+    linear-gradient(155deg, rgba(232,220,192,.06) 0%, rgba(232,220,192,0) 34%),
+    rgba(20,17,13,.72) !important;
+  backdrop-filter: blur(10px) saturate(.9);
+  -webkit-backdrop-filter: blur(10px) saturate(.9);
+  border: 1px solid rgba(232,220,192,.22) !important;
+  border-radius: 8px !important;
   box-shadow:
-    inset 0 1px 0 rgba(232,220,192,.10),
-    inset 0 -1px 0 rgba(0,0,0,.45),
-    0 14px 40px rgba(10,8,5,.5);
+    inset 0 1px 0 rgba(240,230,205,.12),
+    0 16px 44px rgba(10,8,5,.45);
   position: relative;
   overflow: hidden;
   transform-style: preserve-3d;
