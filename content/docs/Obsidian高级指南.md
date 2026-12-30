@@ -1,10 +1,9 @@
-﻿---
+---
 title: "Obsidian 高级指南"
 date: 2026-12-28
 description: "双链、Properties、Canvas、Dataview 查询与自动化：把文件夹+Markdown 升级为第二大脑"
 ---
 
-> 关联：[[Markdown核心指南]] · [[LaTeX核心指南]] · [[Python核心指南]]
 > 目标读者：已会用 Obsidian 记笔记，想掌握双链、Properties、Canvas、Dataview 等高级玩法的重度用户。
 > 学习目标：把"文件夹 + Markdown"升级为可查询、可自动化、可可视化的第二大脑。
 
@@ -88,7 +87,7 @@ created: 2026-09-15
 - 用途：论文思路脑图、会议白板、多个笔记并排对照复习、把一篇长文拆成卡片排布。
 - 支持分组（Frame）、缩放、导出为 PNG/PDF。
 
-> ⚠️ **官网修正**：Canvas 在 1.1 为核心插件默认开启；其文件格式为 **JSON Canvas（开放标准）**，可被 Excalidraw/其他工具读取。高级玩法见社区插件 Advanced Canvas（来源：Obsidian Help - Canvas，https://help.obsidian.md/Canvas/Canvas ）
+> ⚠️ **注意**：Canvas 在 1.1 为核心插件默认开启；其文件格式为 **JSON Canvas（开放标准）**，可被 Excalidraw/其他工具读取。高级玩法见社区插件 Advanced Canvas（来源：Obsidian Help - Canvas，https://help.obsidian.md/Canvas/Canvas ）
 
 ---
 
@@ -162,7 +161,7 @@ SORT file.mtime DESC
 | `WHERE` | 过滤条件（可访问 Properties） |
 | `SORT / GROUP BY / LIMIT` | 排序/分组/限量 |
 
-> ⚠️ **官网修正**：Dataview 是社区插件（非核心），语法为类 SQL 的 DQL，且 0.5.x 起支持内嵌 DataviewJS（纯 JS）做更复杂计算。依赖 Properties 的结构化字段才能发挥威力（来源：Dataview 官方文档，https://blacksmithgu.github.io/obsidian-dataview/ ）
+> ⚠️ **注意**：Dataview 是社区插件（非核心），语法为类 SQL 的 DQL，且 0.5.x 起支持内嵌 DataviewJS（纯 JS）做更复杂计算。依赖 Properties 的结构化字段才能发挥威力（来源：Dataview 官方文档，https://blacksmithgu.github.io/obsidian-dataview/ ）
 
 ---
 
@@ -191,7 +190,7 @@ SORT file.mtime DESC
 
 四阶段写作流：Daily Note 收集闪念 → Canvas/Outline 拉大纲 → 专注模式写草稿 → Dataview 汇总 + 导出 PDF/Pandoc。
 
-> ⚠️ **官网修正**：旧教程把"标签必须放正文 `#tag`"当规则。1.5+ 起 **Properties 里的 `tags` 与正文 `#tag` 已统一**，且标签现在是层级化（`#CS/数据结构/树`）。Obsidian 1.7 进一步优化了 Properties 编辑与插件 API（来源：Obsidian Changelog，https://obsidian.md/changelog/ ）
+> ⚠️ **注意**：旧教程把"标签必须放正文 `#tag`"当规则。1.5+ 起 **Properties 里的 `tags` 与正文 `#tag` 已统一**，且标签现在是层级化（`#CS/数据结构/树`）。Obsidian 1.7 进一步优化了 Properties 编辑与插件 API（来源：Obsidian Changelog，https://obsidian.md/changelog/ ）
 
 ---
 
@@ -211,6 +210,6 @@ SORT file.mtime DESC
 
 **最后更新时间**：2026-09-15
 **参考**：Obsidian Help（help.obsidian.md）· Obsidian Changelog · Dataview 文档 · Templater 文档
-**Markdown 语法基础见** → [[Markdown核心指南]]
+**Markdown 语法基础见** → 《Markdown 核心指南》
 
 

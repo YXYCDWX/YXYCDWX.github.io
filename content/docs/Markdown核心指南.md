@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Markdown 核心指南"
 date: 2026-12-28
 description: "CommonMark 基础语法 + GFM 扩展 + Obsidian 方言：从零写出结构清晰、可跨平台渲染的技术文档"
@@ -6,7 +6,6 @@ description: "CommonMark 基础语法 + GFM 扩展 + Obsidian 方言：从零写
 
 # Markdown 核心指南
 
-> 关联：[[Obsidian]] · [[LaTeX核心指南]] · [[01-Python3核心指南]] · [[C语言核心指南]]
 > 目标读者：有编程基础，希望用纯文本高效撰写笔记、文档、技术博客的学习者。
 > 学习目标：掌握 CommonMark 基础语法 + GFM 扩展 + Obsidian 方言，能写出结构清晰、可跨平台渲染的 Markdown 文档。
 
@@ -51,7 +50,6 @@ Markdown 是一种**轻量级标记语言**，用纯文本语法编写结构化�
 
 正文段落，段落之间空一行分隔。
 
-> 关联：[[相关笔记]]
 ```
 
 ---
@@ -87,7 +85,7 @@ Markdown 是一种**轻量级标记语言**，用纯文本语法编写结构化�
 这是**加粗**、*斜体*、***加粗斜体***、~~删除线~~、==高亮==、`行内代码`。
 ```
 
-> ⚠️ **官网修正**：删除线 `~~text~~` 不是 CommonMark 基础语法，而是 **GFM 扩展**。在不支持 GFM 的渲染器中不会生效。（来源：https://github.github.com/gfm/#strikethrough-extension- ）
+> ⚠️ **注意**：删除线 `~~text~~` 不是 CommonMark 基础语法，而是 **GFM 扩展**。在不支持 GFM 的渲染器中不会生效。（来源：https://github.github.com/gfm/#strikethrough-extension- ）
 
 ## 2.3 列表
 
@@ -121,7 +119,7 @@ Markdown 是一种**轻量级标记语言**，用纯文本语法编写结构化�
   - [ ] 子任务（缩进 2 空格）
 ```
 
-> ⚠️ **官网修正**：任务列表 `- [ ]` 是 **GFM 扩展**，CommonMark 0.31.2 本身不含此语法。（来源：https://github.github.com/gfm/#task-list-items-extension- ）
+> ⚠️ **注意**：任务列表 `- [ ]` 是 **GFM 扩展**，CommonMark 0.31.2 本身不含此语法。（来源：https://github.github.com/gfm/#task-list-items-extension- ）
 
 ## 2.4 引用块
 
@@ -192,7 +190,7 @@ print(hello("World"))
 https://www.example.com  ← GFM 自动识别裸链接
 ```
 
-> ⚠️ **官网修正**：裸 URL 自动识别为链接是 **GFM 扩展**，CommonMark 基础语法要求用 `<...>` 包裹。（来源：https://github.github.com/gfm/#autolinks-extension- ）
+> ⚠️ **注意**：裸 URL 自动识别为链接是 **GFM 扩展**，CommonMark 基础语法要求用 `<...>` 包裹。（来源：https://github.github.com/gfm/#autolinks-extension- ）
 
 ### Obsidian 双链
 
@@ -220,7 +218,7 @@ https://www.example.com  ← GFM 自动识别裸链接
 [^1]: 这是脚注的详细说明。
 ```
 
-> ⚠️ **官网修正**：脚注语法在不同渲染器中支持不一致。CommonMark 0.31.2 规范未正式纳入脚注，Obsidian、Typora 各自实现。跨平台时慎用。（来源：https://spec.commonmark.org/0.31.2/ ）
+> ⚠️ **注意**：脚注语法在不同渲染器中支持不一致。CommonMark 0.31.2 规范未正式纳入脚注，Obsidian、Typora 各自实现。跨平台时慎用。（来源：https://spec.commonmark.org/0.31.2/ ）
 
 ---
 
@@ -249,7 +247,7 @@ https://www.example.com  ← GFM 自动识别裸链接
 | `:---:` | 居中 |
 | `---:` | 右对齐 |
 
-> ⚠️ **官网修正**：表格**不是 CommonMark 基础语法**，是 **GFM 扩展**。在纯 CommonMark 渲染器中会显示为普通文本。（来源：https://github.github.com/gfm/#tables-extension- ）
+> ⚠️ **注意**：表格**不是 CommonMark 基础语法**，是 **GFM 扩展**。在纯 CommonMark 渲染器中会显示为普通文本。（来源：https://github.github.com/gfm/#tables-extension- ）
 
 ---
 
@@ -291,7 +289,7 @@ Obsidian 中也可用 `%% 注释 %%`（渲染时不可见，编辑视图中灰�
 
 ## 6.1 LaTeX 数学公式
 
-> ⚠️ **官网修正**：数学公式**不是 CommonMark 也不是 GFM 的标准语法**，而是 KaTeX/MathJax 扩展。Obsidian、Typora、Jupyter 支持；GitHub 原生 Markdown 不支持渲染 LaTeX。（来源：https://www.markdownguide.org/basic-syntax/#using-math ）
+> ⚠️ **注意**：数学公式**不是 CommonMark 也不是 GFM 的标准语法**，而是 KaTeX/MathJax 扩展。Obsidian、Typora、Jupyter 支持；GitHub 原生 Markdown 不支持渲染 LaTeX。（来源：https://www.markdownguide.org/basic-syntax/#using-math ）
 
 ### 行内公式
 
@@ -307,7 +305,7 @@ $$
 $$
 ```
 
-常用符号参考 [[数学公式]]。
+常用符号参考《数学公式》。
 
 ## 6.2 Mermaid 图表（Obsidian 扩展）
 
@@ -322,7 +320,7 @@ graph TD
 ```
 ````
 
-支持流程图、时序图、甘特图等，详见 [[Obsidian]]。
+支持流程图、时序图、甘特图等，详见《Obsidian 高级指南》。
 
 ---
 
@@ -416,6 +414,5 @@ graph TD
 
 ---
 
-> 📎 相关笔记：[[Obsidian]] · [[LaTeX核心指南]] · [[01-Python3核心指南]] · [[C语言核心指南]]
 > 官方文档：https://www.markdownguide.org/ · https://spec.commonmark.org/ · https://github.github.com/gfm/
 
