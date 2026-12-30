@@ -1,157 +1,538 @@
 /* ============================================================
-   前景层：自然配色卡片（石色/羊皮暗调）
-   背景真 3D 神殿由 temple3d.js 渲染，这里只管 HTML 前景
+   研习异 · 神殿笔记
+   单一光源 · 大面积死黑 · 金属片承载内容
+   ------------------------------------------------------------
+   背景：每个分区一张真实神殿照片（同一次拍摄的不同取景），
+         由 JS 做极小幅度视差；不再用照片位移冒充 3D。
+   前景：所有内容卡片为暗钢金属片，鼠标压上时随指针微小偏转。
    ============================================================ */
 
 :root {
-  --occ-bg: #171512;
-  --occ-line: #d8cdb4;
-  --occ-ink: #e8dcc0;
-  --occ-ink-dim: #a89f8c;
+  --stone-ink: #0a0b0d;
+  --stone-line: rgba(232, 226, 210, 0.16);
+  --stone-text: #e9e4d8;
+  --stone-dim: #a29d92;
+  --stone-faint: #7d786d;
+  --brass: #c9a86a;
+  --brass-dim: rgba(201, 168, 106, 0.55);
+
+  /* 默认取景（未匹配分区时） */
+  --scene: url("/img/temple-home.jpg");
+  --scene-pos: center 42%;
 }
 
-/* ---------- 底色与 fallback（静态照片 + 3D 加载前可见） ---------- */
-html { background: var(--occ-bg) !important; }
+/* ---------- 底色 ---------- */
+html { background: var(--stone-ink) !important; }
 body {
   background: transparent !important;
   position: relative;
 }
+
+/* ============================================================
+   背景：一张照片 + 一层暗纱，光只留在该留的地方
+   ============================================================ */
 body::before {
   content: "";
   position: fixed;
-  inset: -2%;
+  inset: -4%;
   z-index: -2;
   pointer-events: none;
   background-image:
-    linear-gradient(180deg, rgba(23,21,18,.72) 0%, rgba(23,21,18,.12) 34%, rgba(23,21,18,.30) 100%),
-    url("/img/temple-hero.jpg");
-  background-size: cover, cover;
-  background-position: center, center 68%;
-  transform: scale(1.04);
+    /* 光只从上方一处漏进来，四周迅速落入死黑 */
+    radial-gradient(126% 86% at 50% 24%,
+      rgba(6, 7, 9, 0.02) 0%,
+      rgba(6, 7, 9, 0.34) 34%,
+      rgba(6, 7, 9, 0.66) 62%,
+      rgba(4, 5, 7, 0.92) 100%),
+    linear-gradient(180deg,
+      rgba(7, 8, 10, 0.95) 0%,
+      rgba(7, 8, 10, 0.42) 20%,
+      rgba(7, 8, 10, 0.56) 52%,
+      rgba(3, 4, 6, 0.96) 100%),
+    var(--scene);
+  background-size: cover, cover, cover;
+  background-position: center, center, var(--scene-pos);
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.07);
+  filter: contrast(1.16) saturate(0.74) brightness(0.92);
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: transform;
 }
-/* 3D 成功加载后撤掉 fallback */
-body.occ-3d-on::before { background: none; }
 
-/* 胶片颗粒（极轻，叠加氛围） */
+/* 暗角 + 胶片颗粒，压在内容之上但只做氛围 */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 40;
+  z-index: 60;
   pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.045'/%3E%3C/svg%3E");
+  background-image:
+    radial-gradient(125% 92% at 50% 38%,
+      rgba(6, 7, 9, 0) 26%,
+      rgba(6, 7, 9, 0.42) 72%,
+      rgba(6, 7, 9, 0.78) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.05'/%3E%3C/svg%3E");
 }
 
 /* 主题自带背景层停用 */
 #background-canvas { display: none !important; }
+#occ-3d, #occ-dust { display: none; }
 
-/* ---------- 页面进入转换 ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  body {
-    animation: occ-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  @keyframes occ-enter {
-    from { opacity: 0; transform: perspective(1400px) rotateY(1.2deg) translateX(12px); }
-    to   { opacity: 1; transform: none; }
-  }
+/* ============================================================
+   分区取景：同一座殿，不同角落
+   ============================================================ */
+body[data-pagekind="home"] {
+  --scene: url("/img/temple-home.jpg");
+  --scene-pos: center 46%;
+}
+body[data-pagekind*="docs"] {
+  --scene: url("/img/temple-inscription.jpg");
+  --scene-pos: 42% center;
+}
+body[data-pagekind*="projects"] {
+  --scene: url("/img/temple-statue.jpg");
+  --scene-pos: center 34%;
+}
+body[data-pagekind*="about"] {
+  --scene: url("/img/temple-colonnade.jpg");
+  --scene-pos: center 40%;
+}
+body[data-pagekind*="videos"],
+body[data-pagekind*="tags"],
+body[data-pagekind*="categories"],
+body[data-pagekind*="series"],
+body[data-pagekind*="authors"] {
+  --scene: url("/img/temple-colonnade.jpg");
+  --scene-pos: center 62%;
 }
 
-/* ---------- 滚动显现 ---------- */
+/* 单篇文档读起来要更暗，光别跟字抢 */
+body[data-pagekind^="page-docs"]::before,
+body[data-pagekind^="page-videos"]::before {
+  background-image:
+    linear-gradient(180deg,
+      rgba(6, 7, 9, 0.96) 0%,
+      rgba(6, 7, 9, 0.80) 40%,
+      rgba(6, 7, 9, 0.86) 100%),
+    var(--scene);
+}
+
+/* ============================================================
+   进入 / 显现
+   ============================================================ */
 @media (prefers-reduced-motion: no-preference) {
+  body { animation: occ-enter 0.5s ease-out both; }
+  @keyframes occ-enter {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
   .occult {
     opacity: 0;
-    transform: perspective(900px) rotateY(4deg) translateY(24px);
+    transform: translateY(18px);
   }
   .occult-in {
     opacity: 1;
     transform: none;
-    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
 
 /* ============================================================
-   卡片：石色羊皮暗调 + 细石纹边框（自然配色）
+   金属片：暗钢，不是磨砂玻璃
    ============================================================ */
+/* 主题自带的半透明内层会透出背景，先清掉，金属片必须是不透明的实体 */
+.article-link--card [class*="backdrop"],
+.article-link--related [class*="backdrop"],
+.article-link--card .bg-neutral,
+.article-link--related .bg-neutral {
+  background-color: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
 
 .article-link--card {
-  background:
-    linear-gradient(155deg, rgba(232,220,192,.06) 0%, rgba(232,220,192,0) 34%),
-    rgba(20,17,13,.72) !important;
-  backdrop-filter: blur(10px) saturate(.9);
-  -webkit-backdrop-filter: blur(10px) saturate(.9);
-  border: 1px solid rgba(232,220,192,.22) !important;
-  border-radius: 8px !important;
+  --mx: 50%;
+  --my: 50%;
+  background-color: #0a0a0d !important;
+  background-image:
+    /* 上缘倒角：一条硬亮线，像被光削过 */
+    linear-gradient(180deg,
+      rgba(255, 255, 255, 0.34) 0,
+      rgba(255, 255, 255, 0.10) 1px,
+      rgba(255, 255, 255, 0) 2px),
+    /* 下缘：暗边，把片子压回桌面 */
+    linear-gradient(0deg,
+      rgba(0, 0, 0, 0.92) 0,
+      rgba(0, 0, 0, 0.30) 1px,
+      rgba(255, 255, 255, 0.05) 2px,
+      rgba(255, 255, 255, 0) 3px),
+    /* 反射带一：宽而硬，像远处窗口在钢面上的倒影 */
+    linear-gradient(103deg,
+      rgba(255, 255, 255, 0) 20%,
+      rgba(196, 208, 222, 0.06) 23%,
+      rgba(240, 246, 252, 0.175) 27%,
+      rgba(196, 208, 222, 0.07) 32%,
+      rgba(255, 255, 255, 0) 35%),
+    /* 反射带二：更窄的一道，故意不对称 */
+    linear-gradient(103deg,
+      rgba(255, 255, 255, 0) 63%,
+      rgba(255, 255, 255, 0.07) 66.6%,
+      rgba(255, 255, 255, 0.13) 68%,
+      rgba(255, 255, 255, 0) 71%),
+    /* 主体：暗钢，明暗之间硬过渡，不做柔光稀泥 */
+    linear-gradient(167deg,
+      #24252b 0%,
+      #16171d 10%,
+      #0b0c11 30%,
+      #07080b 55%,
+      #12131a 74%,
+      #09090d 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  border-right-color: rgba(255, 255, 255, 0.045) !important;
+  border-bottom-color: rgba(0, 0, 0, 0.92) !important;
+  border-radius: 2px !important;
   box-shadow:
-    inset 0 1px 0 rgba(240,230,205,.12),
-    0 16px 44px rgba(10,8,5,.45);
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    inset 1px 0 0 rgba(255, 255, 255, 0.07),
+    inset -1px 0 0 rgba(0, 0, 0, 0.55),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.92),
+    inset 0 0 44px rgba(0, 0, 0, 0.45),
+    0 1px 0 rgba(0, 0, 0, 0.9),
+    0 14px 26px -16px rgba(0, 0, 0, 0.95);
   position: relative;
   overflow: hidden;
   transform-style: preserve-3d;
   will-change: transform;
+  isolation: isolate;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .article-link--card { transition: transform .16s ease-out, box-shadow .25s ease, border-color .3s ease; }
+  .article-link--card {
+    transition: transform 0.24s cubic-bezier(0.2, 0.7, 0.2, 1),
+                box-shadow 0.3s ease, border-color 0.3s ease;
+  }
 }
 
-/* 鼠标自然光高光 */
+/* 拉丝 + 随指针横移的一道反射（金属才会这样动，玻璃不会） */
 .article-link--card::before {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(520px circle at var(--occ-mx,50%) var(--occ-my,50%),
-              rgba(240,230,205,.10), rgba(240,230,205,.04) 42%, transparent 66%);
-  z-index: 2;
+  opacity: 1;
+  background-image:
+    linear-gradient(96deg,
+      rgba(255, 255, 255, 0) 33%,
+      rgba(255, 255, 255, 0.055) 43%,
+      rgba(255, 255, 255, 0.095) 49%,
+      rgba(255, 255, 255, 0.02) 57%,
+      rgba(255, 255, 255, 0) 67%),
+    repeating-linear-gradient(97deg,
+      rgba(255, 255, 255, 0.018) 0 1px,
+      rgba(0, 0, 0, 0) 1px 6px);
+  background-size: 190% 100%, auto;
+  background-position: calc(var(--mx) * 0.9 - 35%) 0, 0 0;
+  background-repeat: no-repeat, repeat;
+  mix-blend-mode: screen;
+  transition: background-position 0.22s ease-out;
+  z-index: 1;
 }
 
-/* 卡片标题：米白衬线 */
+/* 鼠标位置的镜面高光：小、硬、偏冷，像钢面，不像雾 */
+.article-link--card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background:
+    radial-gradient(240px 170px at var(--mx) var(--my),
+      rgba(238, 244, 252, 0.16),
+      rgba(238, 244, 252, 0.05) 40%,
+      transparent 68%),
+    radial-gradient(600px 220px at var(--mx) var(--my),
+      rgba(226, 236, 248, 0.05),
+      transparent 70%);
+  mix-blend-mode: screen;
+  z-index: 3;
+}
+.article-link--card:hover::after { opacity: 1; }
+.article-link--card:hover {
+  border-color: rgba(255, 255, 255, 0.20) !important;
+  border-bottom-color: rgba(0, 0, 0, 0.92) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    inset 1px 0 0 rgba(255, 255, 255, 0.09),
+    inset -1px 0 0 rgba(0, 0, 0, 0.55),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.92),
+    0 1px 0 rgba(0, 0, 0, 0.9),
+    0 24px 44px -18px rgba(0, 0, 0, 1);
+}
+
+/* 卡片文字 */
 .article-link--card h2 {
-  font-family: Georgia, "Times New Roman", "Songti SC", "STZhongsong", serif;
+  font-family: Georgia, "Songti SC", "STZhongsong", "Times New Roman", serif !important;
   letter-spacing: 0.02em;
-  color: #e8dcc0 !important;
-  transition: color .25s ease;
+  color: var(--stone-text) !important;
+  transition: color 0.25s ease;
 }
-.article-link--card:hover h2 { color: #f4ecd8 !important; }
-
-/* 缩略图：轻微胶片调 */
-.article-link--card .thumbnail_card {
-  border-bottom: 1px solid rgba(216,205,180,.18);
-}
-.article-link--card .thumbnail_card img {
-  filter: sepia(.08) brightness(.94) contrast(1.03);
-}
-
-/* 正文文字 */
+.article-link--card:hover h2 { color: #f6f1e4 !important; }
 .article-link--card p,
 .article-link--card .text-sm,
-.article-link--card .text-neutral-500 {
-  color: #a89f8c !important;
+.article-link--card .text-neutral-500,
+.article-link--card .text-neutral-400 {
+  color: var(--stone-dim) !important;
 }
-.article-link--card .text-neutral-400 { color: #847d6c !important; }
+.article-link--card time,
+.article-link--card .text-neutral-400 { color: var(--stone-faint) !important; }
 
-/* ---------- 衬线标题 ---------- */
-main h1, main .prose h1, main .prose h2 {
-  font-family: Georgia, "Times New Roman", "Songti SC", "STZhongsong", serif;
+/* 缩略图：压暗、去彩，让照片沉进金属片，只有指针压上时才抬起来 */
+.article-link--card .thumbnail_card {
+  position: relative;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
 }
-main article h1 { color: #e8dcc0; }
-
-/* ---------- 顶栏 ---------- */
-#site-header, header { background: rgba(23,21,18,0) !important; }
-#menu a, header nav a { font-family: Georgia, "Songti SC", serif; }
-header nav .text-base.font-medium, header nav a {
-  color: #b5ab97 !important;
-  transition: color .2s ease;
+.article-link--card .thumbnail_card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(7, 8, 10, 0.28) 0%, rgba(7, 8, 10, 0.02) 38%, rgba(7, 8, 10, 0.5) 100%);
+  box-shadow: inset 0 0 46px rgba(0, 0, 0, 0.55);
 }
-header nav a:hover, header nav .active { color: #e8dcc0 !important; }
+.article-link--card .thumbnail_card img {
+  filter: saturate(0.40) brightness(0.40) contrast(1.14);
+  transition: filter 0.45s ease, transform 0.7s ease;
+}
+.article-link--card:hover .thumbnail_card img {
+  filter: saturate(0.72) brightness(0.8) contrast(1.08);
+  transform: scale(1.025);
+}
 
-/* ---------- 链接 ---------- */
-main a { text-decoration-color: rgba(216,205,180,.4); }
-main .prose a { color: #d8cdb4; }
+/* 分类 / 标签小片，同一材质 */
+.article-link--card .px-2.py-1,
+article .category a,
+article .tag a {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: var(--stone-dim) !important;
+}
 
-/* ---------- 选区 ---------- */
-::selection { background: rgba(168,159,140,.35); color: #f4ecd8; }
+/* ============================================================
+   单页 hero 图与背景模糊层
+   ============================================================ */
+.single_hero_background {
+  filter: brightness(0.42) saturate(0.7) contrast(1.05);
+  opacity: 1 !important;
+}
+.single_hero_background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+    rgba(6, 7, 9, 0.55) 0%,
+    rgba(6, 7, 9, 0.15) 45%,
+    rgba(6, 7, 9, 0.75) 100%);
+}
+
+/* ============================================================
+   文字与链接
+   ============================================================ */
+main h1,
+main .prose h1,
+main .prose h2,
+main .prose h3 {
+  font-family: Georgia, "Songti SC", "STZhongsong", "Times New Roman", serif;
+  text-shadow: 0 2px 26px rgba(0, 0, 0, 0.95), 0 0 60px rgba(0, 0, 0, 0.6);
+}
+main h2 { text-shadow: 0 2px 20px rgba(0, 0, 0, 0.9); }
+main article h1 { color: var(--stone-text); }
+main .prose { color: #cfc9bd; }
+main .prose strong { color: #efe9da; }
+main .prose a {
+  color: #d9cfb6;
+  text-decoration-color: rgba(217, 207, 182, 0.4);
+}
+main .prose a:hover { color: var(--brass); }
+
+/* 正文里的表格：去掉默认亮底 */
+main .prose table {
+  width: 100%;
+  border-color: rgba(255, 255, 255, 0.1);
+  font-size: 0.92em;
+}
+main .prose thead {
+  background: rgba(255, 255, 255, 0.04);
+}
+main .prose th,
+main .prose td {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+main .prose tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.015);
+}
+main .prose code {
+  background: rgba(255, 255, 255, 0.06);
+  color: #e4dcc8;
+}
+main .prose hr { border-color: rgba(255, 255, 255, 0.1); }
+main .prose blockquote {
+  border-inline-start-color: var(--brass-dim);
+  color: var(--stone-dim);
+}
+
+/* 分类色统一到石色，避免青绿跳出画面 */
+main .text-primary-500,
+main .text-primary-600,
+main .text-primary-400 { color: #8d8471 !important; }
+main .text-secondary-500,
+main .text-secondary-400 { color: #8a8f92 !important; }
+
+/* ---------- 顶栏：只给菜单条一层暗玻璃，别糊住整块 HEADER ---------- */
+header { background: none !important; }
+#menu-blur {
+  opacity: 1 !important;
+  background: rgba(6, 7, 9, 0.72) !important;
+  backdrop-filter: blur(18px) saturate(0.9) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 10px 30px -20px #000;
+}
+#menu a, header nav a {
+  font-family: Georgia, "Songti SC", serif;
+  color: #b3ada0 !important;
+  letter-spacing: 0.04em;
+  transition: color 0.2s ease;
+}
+header nav a:hover,
+header nav .active,
+#menu a:hover { color: #f2ecdd !important; }
+
+/* ---------- 页脚 ---------- */
+footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  background: linear-gradient(180deg, rgba(6, 7, 9, 0) 0%, rgba(5, 6, 8, 0.85) 60%);
+  color: var(--stone-faint);
+}
+
+/* ---------- 选区 / 滚动条 ---------- */
+::selection { background: rgba(201, 168, 106, 0.28); color: #fff8e8; }
+.bf-scrollbar::-webkit-scrollbar { width: 10px; }
+.bf-scrollbar::-webkit-scrollbar-track { background: #08090b; }
+.bf-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #2a2a32, #14141a);
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ============================================================
+   窄屏：金属片需要更明确的上缘高光才读得成实体
+   ============================================================ */
+@media (max-width: 700px) {
+  .article-link--card {
+    background-image:
+      linear-gradient(180deg,
+        rgba(255, 255, 255, 0.17) 0%,
+        rgba(255, 255, 255, 0.05) 8%,
+        rgba(255, 255, 255, 0) 38%,
+        rgba(255, 255, 255, 0.05) 92%,
+        rgba(255, 255, 255, 0.1) 100%),
+      linear-gradient(168deg, #2a2a33 0%, #131318 34%, #1c1c23 68%, #0b0b0f 100%) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      inset 0 -2px 0 rgba(0, 0, 0, 0.9),
+      0 2px 0 #050507,
+      0 16px 34px -20px #000;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   body { animation: none; }
+  body::before { transform: none; }
   .article-link--card { transition: none; }
 }
+
+/* ============================================================
+   相关文章卡：与列表卡同一块料
+   ============================================================ */
+.article-link--related {
+  background-color: #0a0a0d !important;
+  background-image:
+    linear-gradient(180deg,
+      rgba(255, 255, 255, 0.30) 0,
+      rgba(255, 255, 255, 0.08) 1px,
+      rgba(255, 255, 255, 0) 2px),
+    linear-gradient(0deg,
+      rgba(0, 0, 0, 0.92) 0,
+      rgba(255, 255, 255, 0.05) 2px,
+      rgba(255, 255, 255, 0) 3px),
+    linear-gradient(103deg,
+      rgba(255, 255, 255, 0) 20%,
+      rgba(240, 246, 252, 0.16) 27%,
+      rgba(255, 255, 255, 0) 35%),
+    linear-gradient(167deg,
+      #24252b 0%,
+      #16171d 10%,
+      #0b0c11 30%,
+      #07080b 55%,
+      #12131a 74%,
+      #09090d 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  border-bottom-color: rgba(0, 0, 0, 0.92) !important;
+  border-radius: 2px !important;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.92),
+    0 1px 0 rgba(0, 0, 0, 0.9),
+    0 14px 26px -16px rgba(0, 0, 0, 0.95);
+}
+.article-link--related .thumbnail_card_related::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    rgba(7, 8, 10, 0.30) 0%,
+    rgba(7, 8, 10, 0.06) 30%,
+    rgba(7, 8, 10, 0.62) 100%);
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.6);
+}
+.article-link--related img {
+  filter: saturate(0.40) brightness(0.40) contrast(1.14) !important;
+  transition: filter 0.45s ease, transform 0.7s ease;
+}
+.article-link--related:hover img {
+  filter: saturate(0.55) brightness(0.55) contrast(1.12) !important;
+}
+.article-link--related h2 { color: var(--stone-text) !important; }
+
+/* 列表卡里的缩略图也一并压到与金属片同一曝光 */
+.article-link--card .thumbnail_card img {
+  filter: saturate(0.40) brightness(0.40) contrast(1.14) !important;
+}
+.article-link--card:hover .thumbnail_card img {
+  filter: saturate(0.55) brightness(0.55) contrast(1.12) !important;
+}
+
+/* 正文里的表格要撑满栏宽，否则半截悬空 */
+main div:has(> table),
+main div:has(> div > table) {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+main table { display: table !important; width: 100% !important; min-width: 100% !important; }
+main table thead, main table tbody { width: 100% !important; }
+
+/* 文档列表：铭文石壁太亮，压到只剩字与暗纹 */
+body[data-pagekind^="section-docs"]::before {
+  background-image:
+    linear-gradient(180deg,
+      rgba(6, 7, 9, 0.96) 0%,
+      rgba(6, 7, 9, 0.70) 22%,
+      rgba(6, 7, 9, 0.80) 58%,
+      rgba(3, 4, 6, 0.97) 100%),
+    var(--scene);
+  filter: contrast(1.18) saturate(0.62) brightness(0.86);
+}
+
+

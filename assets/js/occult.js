@@ -1,59 +1,104 @@
-/* 前景交互：卡片 3D 追踪 + 滚动显现（背景真 3D 由 temple3d.js 负责） */
+/* ============================================================
+   前景交互
+   1) 金属片：鼠标压在上面时，随指针位置微小偏转 + 镜面高光跟随
+   2) 滚动显现
+   背景视差在 temple3d.js
+   ============================================================ */
 (function () {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  'use strict';
 
-  var root = document.body;
-  if (!root || root.dataset.occMounted) return;
-  root.dataset.occMounted = '1';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  /* 卡片 3D 追踪 */
+  /* ---------------- 金属片偏转 ---------------- */
+  var MAX_X = 4.2;   // 上下俯仰，度
+  var MAX_Y = 5.4;   // 左右偏摆，度
+
   function bindCards(scope) {
-    scope.querySelectorAll('.article-link--card:not([data-occ])').forEach(function (card) {
-      card.dataset.occ = '1';
+    var cards = scope.querySelectorAll(
+      '.article-link--card:not([data-metal]), .article-link--related:not([data-metal])'
+    );
+    Array.prototype.forEach.call(cards, function (card) {
+      card.dataset.metal = '1';
+      if (!canHover || reduce) return;
+
+      var raf = 0;
+      var px = 0.5, py = 0.5;
+
+      function apply() {
+        raf = 0;
+        var rx = (0.5 - py) * 2 * MAX_X;
+        var ry = (px - 0.5) * 2 * MAX_Y;
+        card.style.transform =
+          'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg)' +
+          ' rotateY(' + ry.toFixed(2) + 'deg)' +
+          ' translateZ(0) translateY(-2px)';
+        card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+        card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+      }
+
       card.addEventListener('mousemove', function (e) {
         var r = card.getBoundingClientRect();
-        var px = (e.clientX - r.left) / r.width;
-        var py = (e.clientY - r.top) / r.height;
-        card.style.transform =
-          'perspective(800px) rotateY(' + ((px - 0.5) * 9).toFixed(2) + 'deg)' +
-          ' rotateX(' + ((0.5 - py) * 9).toFixed(2) + 'deg)' +
-          ' translateY(-3px)';
-        card.style.setProperty('--occ-mx', (px * 100).toFixed(1) + '%');
-        card.style.setProperty('--occ-my', (py * 100).toFixed(1) + '%');
-        card.style.borderColor = 'rgba(216,205,180,.5)';
-      });
+        px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+        py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+        if (!raf) raf = requestAnimationFrame(apply);
+      }, { passive: true });
+
       card.addEventListener('mouseleave', function () {
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
         card.style.transform = '';
-        card.style.borderColor = '';
+        card.style.setProperty('--mx', '50%');
+        card.style.setProperty('--my', '50%');
       });
     });
   }
-  bindCards(document);
 
-  /* 滚动显现 */
-  var revealables = document.querySelectorAll(
-    'main article, main section, main .occult, article.article-link--card'
-  );
-  revealables.forEach(function (el) {
-    if (!el.classList.contains('occult-in')) el.classList.add('occult');
-  });
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) {
-          en.target.classList.add('occult-in');
-          io.unobserve(en.target);
-        }
+  function mount() {
+    var root = document.body;
+    if (!root || root.dataset.occMounted) return;
+    root.dataset.occMounted = '1';
+
+    bindCards(document);
+
+    /* ---------------- 滚动显现 ----------------
+       只对列表卡片做入场；正文永不参与隐藏，
+       长文章比视口高时 IntersectionObserver 的比例阈值不可靠 */
+    var revealables = document.querySelectorAll('main .article-link--card');
+    var list = Array.prototype.filter.call(revealables, function (el) {
+      return !el.classList.contains('occult-in');
+    });
+    list.forEach(function (el) { el.classList.add('occult'); });
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            en.target.classList.add('occult-in');
+            io.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0, rootMargin: '0px 0px -4% 0px' });
+
+      list.forEach(function (el, i) {
+        el.style.transitionDelay = (Math.min(i, 4) * 45) + 'ms';
+        io.observe(el);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    revealables.forEach(function (el) { io.observe(el); });
-    // 兜底：动画未触发时强制显示，保证内容永远可见
-    setTimeout(function () {
-      document.querySelectorAll('.occult:not(.occult-in)').forEach(function (el) {
-        el.classList.add('occult-in');
-      });
-    }, 800);
+
+      /* 兜底：动画没触发也要让内容可见 */
+      setTimeout(function () {
+        Array.prototype.forEach.call(
+          document.querySelectorAll('.occult:not(.occult-in)'),
+          function (el) { el.classList.add('occult-in'); }
+        );
+      }, 900);
+    } else {
+      list.forEach(function (el) { el.classList.add('occult-in'); });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mount);
   } else {
-    revealables.forEach(function (el) { el.classList.add('occult-in'); });
+    mount();
   }
 })();
