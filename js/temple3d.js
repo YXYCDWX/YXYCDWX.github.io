@@ -16,7 +16,7 @@
 
   var PHOTO = '/img/temple-hero.jpg';
 
-  /* 照片 → 灰度深度图（亮=凸：柱身/受光面凸出，天空压平） */
+  /* 照片 → 灰度深度图（自适应亮度归一化，暗图也能产生浮雕） */
   function buildDepth(img) {
     var w = 512, h = 288;
     var c = document.createElement('canvas');
@@ -25,16 +25,22 @@
     x.drawImage(img, 0, 0, w, h);
     var d = x.getImageData(0, 0, w, h);
     var px = d.data;
-    for (var i = 0; i < px.length; i += 4) {
+    var min = 255, max = 0;
+    var lums = new Float32Array(w * h);
+    for (var i = 0, j = 0; i < px.length; i += 4, j++) {
       var lum = px[i] * 0.299 + px[i + 1] * 0.587 + px[i + 2] * 0.114;
-      // 压暗天空（上部 45% 越高越平）与地面（下部远端）
-      var vy = i / 4 / w / h;
-      var skyFlat = Math.min(1, Math.max(0, (0.42 - vy) / 0.42));   // 顶部→1
-      var depth = (lum / 255) * (1 - skyFlat * 0.85);
-      depth = Math.pow(depth, 1.35);
+      lums[j] = lum;
+      if (lum < min) min = lum;
+      if (lum > max) max = lum;
+    }
+    var range = Math.max(max - min, 1);
+    for (var k = 0, n = 0; k < px.length; k += 4, n++) {
+      var vy = n / w / h;
+      var skyFlat = Math.min(1, Math.max(0, (0.42 - vy) / 0.42));
+      var depth = ((lums[n] - min) / range) * (1 - skyFlat * 0.85);
       var v = depth * 255;
-      px[i] = px[i + 1] = px[i + 2] = v;
-      px[i + 3] = 255;
+      px[k] = px[k + 1] = px[k + 2] = v;
+      px[k + 3] = 255;
     }
     x.putImageData(d, 0, 0);
     var t = new THREE.CanvasTexture(c);
@@ -55,9 +61,9 @@
   var camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 120);
   camera.position.set(0, 0, 22);
 
-  /* 光照：只做轻补光，保住照片原色 */
-  scene.add(new THREE.HemisphereLight(0xfff4e0, 0x5a5248, 2.1));
-  var warm = new THREE.DirectionalLight(0xffe6bd, 0.9);
+  /* 光照：轻补光，保住照片的黑暗低调氛围 */
+  scene.add(new THREE.HemisphereLight(0xdfe6f0, 0x1a1712, 1.25));
+  var warm = new THREE.DirectionalLight(0xffd9a0, 0.4);
   warm.position.set(4, 6, 8);
   scene.add(warm);
 
@@ -73,8 +79,8 @@
     var mat = new THREE.MeshStandardMaterial({
       map: tex,
       displacementMap: depthMap,
-      displacementScale: 2.4,
-      displacementBias: -1.2,
+      displacementScale: 3.0,
+      displacementBias: -1.5,
       roughness: 0.96,
       metalness: 0
     });
