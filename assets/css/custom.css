@@ -539,3 +539,18 @@ body[data-pagekind^="section-docs"]::before {
 }
 
 
+
+/* ============================================================
+   视频嵌入：正文只剩播放器时，fit-content 外层会塌成 0 宽
+   ============================================================ */
+main .article-content,
+main div:has(> .article-content),
+main .article-content > div {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+.bilibili-embed {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+.bilibili-embed iframe { width: 100% !important; height: 100% !important; }
